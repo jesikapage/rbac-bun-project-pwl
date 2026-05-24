@@ -1,0 +1,62 @@
+<div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8">
+    <div class="border-b border-gray-100 pb-3 mb-4">
+        <h2 class="text-lg font-bold text-gray-800">🔑 Assign Permission ke Role</h2>
+        <p class="text-xs text-gray-500">Hubungkan hak akses master dengan peran pengguna yang sesuai.</p>
+    </div>
+    
+    <form action="/roles/assign" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+        <div>
+            <label class="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1">Pilih Role</label>
+            <select name="roleId" class="w-full rounded-lg border border-gray-300 shadow-sm p-2.5 bg-gray-50 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                <% roles.forEach(role => { %>
+                    <option value="<%= role.id %>"><%= role.name.toUpperCase() %></option>
+                <% }) %>
+            </select>
+        </div>
+        
+        <div>
+            <label class="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1">Pilih Hak Akses (Permission)</label>
+            <select name="permissionId" class="w-full rounded-lg border border-gray-300 shadow-sm p-2.5 bg-gray-50 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                <% permissions.forEach(p => { %>
+                    <option value="<%= p.id %>"><%= p.name %> (<%= p.resource %> - <%= p.action %>)</option>
+                <% }) %>
+            </select>
+        </div>
+        
+        <div class="md:col-span-2 flex justify-end mt-2">
+            <button type="submit" class="bg-green-600 text-white font-medium text-sm px-5 py-2.5 rounded-lg hover:bg-green-700 transition shadow-sm">
+                🔗 Berikan Hak Akses
+            </button>
+        </div>
+    </form>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <div class="p-5 border-b border-gray-100 bg-gray-50">
+        <h2 class="text-lg font-bold text-gray-800">🛡️ Struktur Matrix Role & Permissions</h2>
+    </div>
+    
+    <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <% roles.forEach(role => { %>
+            <div class="p-5 border border-gray-200 rounded-xl bg-gray-50 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between border-b border-gray-200 pb-2 mb-3">
+                        <h3 class="text-sm font-bold text-gray-800 uppercase tracking-wider"><%= role.name %></h3>
+                        <span class="text-xs bg-gray-200 text-gray-600 px-2 py-0.5 rounded font-mono">ID: <%= role.id %></span>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <% if (role.rolePermissions.length === 0) { %>
+                            <span class="text-xs text-gray-400 italic">Belum memiliki akses...</span>
+                        <% } else { %>
+                            <% role.rolePermissions.forEach(rp => { %>
+                                <span class="px-2 py-1 text-xs bg-blue-50 text-blue-700 border border-blue-200 rounded-md font-medium">
+                                    <%= rp.permission.name %>
+                                </span>
+                            <% }) %>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</div>

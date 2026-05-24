@@ -1,0 +1,32 @@
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <div class="p-5 border-b border-gray-100 bg-gray-50">
+        <h2 class="text-lg font-bold text-gray-800">🔑 Master Data Hak Akses (Permissions)</h2>
+    </div>
+    
+    <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200 text-sm text-left">
+            <thead class="bg-gray-100 text-xs text-gray-600 uppercase font-semibold tracking-wider">
+                <tr>
+                    <th class="px-6 py-4">ID</th>
+                    <th class="px-6 py-4">Nama Permission</th>
+                    <th class="px-6 py-4">Resource (Modul)</th>
+                    <th class="px-6 py-4">Action (Operasi)</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 bg-white text-gray-700">
+                <% permissions.forEach(p => { %>
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="px-6 py-4 font-mono text-gray-400"><%= p.id %></td>
+                        <td class="px-6 py-4 font-semibold text-gray-900"><%= p.name %></td>
+                        <td class="px-6 py-4 text-gray-500 capitalize"><%= p.resource %></td>
+                        <td class="px-6 py-4">
+                            <span class="px-2.5 py-1 text-xs bg-gray-100 text-gray-700 border border-gray-300 rounded font-mono font-medium">
+                                <%= p.action.toUpperCase() %>
+                            </span>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>
